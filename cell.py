@@ -43,4 +43,26 @@ class Cell():
                     p2 = Point(self.__x2, self.__y2)
                     left_wall = Line(p1, p2)
                     left_wall.draw(self.win.canvas, "black")
+
+    def draw_move(self, to_cell: "Cell", undo: bool = False) -> None:
+        curr_centre_x = self.__x1 + (self.__x2 - self.__x1) / 2
+        curr_centre_y = self.__y1 +(self.__y2 - self.__y1) / 2
+
+        print(f"{curr_centre_x} and {curr_centre_y}")
+
+        next_centre_x = to_cell.__x1 + (to_cell.__x2 - to_cell.__x1) / 2
+        next_centre_y = to_cell.__y1 + (to_cell.__y2 - to_cell.__y1) / 2
+
+        print(f"{next_centre_x} and {next_centre_y}")
+
+        p1 = Point(curr_centre_x, curr_centre_y)
+        p2 = Point(next_centre_x, next_centre_y)
+        line = Line(p1, p2)
+
+        if undo == False:
+            line.draw(self.win.canvas, "red")
+        elif undo == True:
+            line.draw(self.win.canvas, "gray")
+
+           
         
