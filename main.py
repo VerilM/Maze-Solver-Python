@@ -8,10 +8,12 @@ def main():
     win = Window(800, 600)
 
     cell1 = Cell(win)
-    cell1.draw(10,10,20,20)
+    cell1.draw(10,10,30,30)
 
     cell2 = Cell(win)
-    cell2.draw(30, 30, 100, 100)
+    cell2.draw(10, 30, 30, 50)
+
+    cell1.draw_move(cell2)
 
     win.wait_for_close()
     
