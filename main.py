@@ -3,17 +3,12 @@ from window import *
 from point import *
 from line import *
 from cell import *
+from maze import *
 
 def main():
     win = Window(800, 600)
 
-    cell1 = Cell(win)
-    cell1.draw(10,10,30,30)
-
-    cell2 = Cell(win)
-    cell2.draw(10, 30, 30, 50)
-
-    cell1.draw_move(cell2)
+    maze = Maze(40, 40, 20, 30, 20, 20, win)
 
     win.wait_for_close()
     
