@@ -6,7 +6,7 @@ class Window():
     def __init__(self, width: int, height: int) -> None:
         self.root = Tk()
         self.root.title("Maze Solver")
-        self.canvas = Canvas(self.root, bg="white", width=width, height=height)
+        self.canvas = Canvas(self.root, bg="white", height=height, width=width)
         self.canvas.pack(fill=BOTH, expand=1)
         self.win_running = False
         self.root.protocol("WM_DELETE_WINDOW", self.close)
