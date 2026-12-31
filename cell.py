@@ -28,24 +28,44 @@ class Cell():
             p2 = Point(self.__x1, self.__y2)
             left_wall = Line(p1, p2)
             left_wall.draw(self.win.canvas, "black")
+        else:
+            p1 = Point(self.__x1, self.__y1)
+            p2 = Point(self.__x1, self.__y2)
+            left_wall = Line(p1, p2)
+            left_wall.draw(self.win.canvas, "white") 
 
         if self.has_right_wall:
-                    p1 = Point(self.__x2, self.__y1)
-                    p2 = Point(self.__x2, self.__y2)
-                    left_wall = Line(p1, p2)
-                    left_wall.draw(self.win.canvas, "black")
+            p1 = Point(self.__x2, self.__y1)
+            p2 = Point(self.__x2, self.__y2)
+            left_wall = Line(p1, p2)
+            left_wall.draw(self.win.canvas, "black")
+        else:
+            p1 = Point(self.__x2, self.__y1)
+            p2 = Point(self.__x2, self.__y2)
+            left_wall = Line(p1, p2)
+            left_wall.draw(self.win.canvas, "white")
 
         if self.has_top_wall:
-                    p1 = Point(self.__x1, self.__y1)
-                    p2 = Point(self.__x2, self.__y1)
-                    left_wall = Line(p1, p2)
-                    left_wall.draw(self.win.canvas, "black")
+            p1 = Point(self.__x1, self.__y1)
+            p2 = Point(self.__x2, self.__y1)
+            left_wall = Line(p1, p2)
+            left_wall.draw(self.win.canvas, "black")
+        else:
+            p1 = Point(self.__x1, self.__y1)
+            p2 = Point(self.__x2, self.__y1)
+            left_wall = Line(p1, p2)
+            left_wall.draw(self.win.canvas, "white")           
 
-        if self.has_left_wall:
-                    p1 = Point(self.__x1, self.__y2)
-                    p2 = Point(self.__x2, self.__y2)
-                    left_wall = Line(p1, p2)
-                    left_wall.draw(self.win.canvas, "black")
+        if self.has_bottom_wall:
+            p1 = Point(self.__x1, self.__y2)
+            p2 = Point(self.__x2, self.__y2)
+            left_wall = Line(p1, p2)
+            left_wall.draw(self.win.canvas, "black")
+        else:
+            p1 = Point(self.__x1, self.__y2)
+            p2 = Point(self.__x2, self.__y2)
+            left_wall = Line(p1, p2)
+            left_wall.draw(self.win.canvas, "white")           
 
     def draw_move(self, to_cell: "Cell", undo: bool = False) -> None:
         
