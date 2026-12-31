@@ -1,10 +1,12 @@
 from window import *
 from cell import * 
 import time
+import random
 
 class Maze():
     def __init__(self, x1: int, y1: int, num_rows: int, num_cols: int,
-                 cell_size_x: float, cell_size_y: float, win: Window | None = None):
+                 cell_size_x: float, cell_size_y: float, win: Window | None = None, 
+                 seed: int | None=None):
 
         self.x1 = x1
         self.y1 = y1
@@ -16,6 +18,12 @@ class Maze():
         self.__cells: list[list[Cell]] = []
         # NB 2D ARRAY!!!
         self.__create_cells()
+        self.__break_entrance_and_exit()
+        self.__break_wall_r(0,0)
+
+        if seed is not None:
+            random.seed(seed)
+
 
     def __create_cells(self) -> None:
 
@@ -58,6 +66,60 @@ class Maze():
         self.__draw_cell(0,0)
         self.__draw_cell(self.num_cols - 1, self.num_rows - 1)
 
+    def __break_wall_r(self, i: int ,j: int) -> None:
+        
+        self.__cells[i][j].visited = True
+
+        while True:
+            neighbours = []
+
+            if i - 1 >= 0 and self.__cells[i-1][j].visited == False:
+                pair = (i-1,j)
+                neighbours.append(pair)
+            if i + 1 <= self.num_cols - 1 and self.__cells[i+1][j].visited == False:
+                pair = (i+1,j)
+                neighbours.append(pair)
+            if j - 1 >= 0 and self.__cells[i][j-1].visited == False:
+                pair = (i,j-1)
+                neighbours.append(pair)
+            if j + 1 <= self.num_rows - 1 and self.__cells[i][j+1].visited == False:
+                pair = (i,j+1)
+                neighbours.append(pair)
+
+            if len(neighbours) == 0:
+                self.__draw_cell(i,j)
+                return
+
+            dirs = []
+            for k in range(len(neighbours)):
+                dirs.append(k)
+
+            # Note: I was using i but that altered the value of parameter i, hence change to k
+
+            rand_dir = random.choice(dirs)
+
+            next_i, next_j = neighbours[rand_dir]
+
+            if next_i == i - 1:
+                self.__cells[next_i][next_j].has_right_wall = False
+                self.__cells[i][j].has_left_wall = False
+
+            if next_i == i + 1:
+                self.__cells[next_i][next_j].has_left_wall = False
+                self.__cells[i][j].has_right_wall = False
+
+            if next_j == j - 1:
+                self.__cells[next_i][next_j].has_bottom_wall = False
+                self.__cells[i][j].has_top_wall = False
+
+            if next_j == j + 1:
+                self.__cells[next_i][next_j].has_top_wall = False
+                self.__cells[i][j].has_bottom_wall = False
+
+            self.__break_wall_r(next_i, next_j)
+
+
+        
 
 
         
