@@ -4,7 +4,7 @@ import time
 
 class Maze():
     def __init__(self, x1: int, y1: int, num_rows: int, num_cols: int,
-                 cell_size_x: float, cell_size_y: float, win: Window):
+                 cell_size_x: float, cell_size_y: float, win: Window | None = None):
 
         self.x1 = x1
         self.y1 = y1
@@ -33,6 +33,9 @@ class Maze():
     def __draw_cell(self, i, j) -> None:
         # i = col
         # j = row
+        if self.win is None:
+            return
+        
         x1 = self.x1 + i * self.cell_size_x
         y1 = self.y1 + j * self.cell_size_y
         x2 = x1 + self.cell_size_x
@@ -42,6 +45,10 @@ class Maze():
         self.__animate()
 
     def __animate(self) -> None:
+
+        if self.win is None:
+            return
+
         self.win.redraw()
         time.sleep(0.05)
 
