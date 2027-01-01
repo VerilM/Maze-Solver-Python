@@ -123,6 +123,63 @@ class Maze():
         for i in range(self.num_cols):
             for j in range(self.num_rows):
                 self.__cells[i][j].visited = False
+
+    def solve(self) -> bool:
+        return self.__solve_r(0,0)
+
+    def __solve_r(self, i: int, j: int) -> bool:
+
+        self.__animate()
+        self.__cells[i][j].visited = True
+
+        end_cell_i = self.num_cols - 1
+        end_cell_j = self.num_rows - 1
+        if self.__cells[i][j] == self.__cells[end_cell_i][end_cell_j]:
+            return True
+
+        if i - 1 >= 0 and self.__cells[i-1][j].visited == False and self.__cells[i-1][j].has_right_wall == False and self.__cells[i][j].has_left_wall == False:
+            next_cell = self.__cells[i-1][j]
+            self.__cells[i][j].draw_move(next_cell)
+            solve = self.__solve_r(i-1, j)
+            if solve == True:
+                return True
+            else:
+                self.__cells[i][j].draw_move(next_cell, True)
+
+        if i + 1 <= self.num_cols - 1 and self.__cells[i+1][j].visited == False and self.__cells[i+1][j].has_left_wall == False and self.__cells[i][j].has_right_wall == False:
+            next_cell = self.__cells[i+1][j]
+            self.__cells[i][j].draw_move(next_cell)
+            solve = self.__solve_r(i+1, j)
+            if solve == True:
+                return True
+            else:
+                self.__cells[i][j].draw_move(next_cell, True)
+
+        if j - 1 >= 0 and self.__cells[i][j-1].visited == False and self.__cells[i][j-1].has_bottom_wall == False and self.__cells[i][j].has_top_wall == False:
+            next_cell = self.__cells[i][j-1]
+            self.__cells[i][j].draw_move(next_cell)
+            solve = self.__solve_r(i, j-1)
+            if solve == True:
+                return True
+            else: 
+                self.__cells[i][j].draw_move(next_cell, True)
+
+        if j + 1 <= self.num_rows - 1 and self.__cells[i][j+1].visited == False and self.__cells[i][j+1].has_top_wall == False and self.__cells[i][j].has_bottom_wall == False:
+            next_cell = self.__cells[i][j+1]
+            self.__cells[i][j].draw_move(next_cell)
+            solve = self.__solve_r(i, j+1)
+            if solve == True:
+                return True
+            else:
+                self.__cells[i][j].draw_move(next_cell, True)
+
+        return False
+
+        
+
+
+        
+
     
 
 
