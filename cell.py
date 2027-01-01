@@ -71,7 +71,7 @@ class Cell():
 
     def draw_move(self, to_cell: "Cell", undo: bool = False) -> None:
         
-        if self.__win is None:
+        if self.win is None:
             return 
 
         curr_centre_x = self.__x1 + (self.__x2 - self.__x1) / 2
